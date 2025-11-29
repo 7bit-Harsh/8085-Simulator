@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8085 Microprocessor Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>8085 Microprocessor Simulator</h1>
+            <p class="subtitle">Computer Organisation and Architecture Project</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <h2>Control Panel</h2>
+                <div class="buttons">
+                    <button id="loadBtn" class="btn btn-primary">Load Program</button>
+                    <button id="runBtn" class="btn btn-success">Run</button>
+                    <button id="stepBtn" class="btn btn-info">Step</button>
+                    <button id="resetBtn" class="btn btn-warning">Reset</button>
+                    <button id="clearBtn" class="btn btn-danger">Clear</button>
+                </div>
+                <div class="status">
+                    <div id="statusText" class="status-text">Ready</div>
+                    <div class="speed-control">
+                        <label for="speedSlider">Execution Speed:</label>
+                        <input type="range" id="speedSlider" min="100" max="2000" value="500" step="100">
+                        <span id="speedValue">500ms</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Editor -->
+            <div class="code-section">
+                <h2>Assembly Code</h2>
+                <textarea id="codeEditor" placeholder="Enter 8085 assembly code here...&#10;Example:&#10;MVI A, 05H&#10;MVI B, 03H&#10;ADD B&#10;STA 2000H&#10;HLT"></textarea>
+                <div class="code-info">
+                    <span>Line: <span id="currentLine">-</span></span>
+                    <span>Address: <span id="currentAddress">0000H</span></span>
+                </div>
+            </div>
+
+            <!-- Registers and Flags -->
+            <div class="registers-section">
+                <h2>Registers & Flags</h2>
+                <div class="registers-grid">
+                    <div class="register-group">
+                        <h3>General Purpose Registers</h3>
+                        <div class="register-pair">
+                            <div class="register">
+                                <label>A (Accumulator)</label>
+                                <input type="text" id="regA" class="reg-input" value="00" readonly>
+                            </div>
+                            <div class="register">
+                                <label>B</label>
+                                <input type="text" id="regB" class="reg-input" value="00" readonly>
+                            </div>
+                            <div class="register">
+                                <label>C</label>
+                                <input type="text" id="regC" class="reg-input" value="00" readonly>
+                            </div>
+                            <div class="register">
+                                <label>D</label>
+                                <input type="text" id="regD" class="reg-input" value="00" readonly>
+                            </div>
+                            <div class="register">
+                                <label>E</label>
+                                <input type="text" id="regE" class="reg-input" value="00" readonly>
+                            </div>
+                            <div class="register">
+                                <label>H</label>
+                                <input type="text" id="regH" class="reg-input" value="00" readonly>
+                            </div>
+                            <div class="register">
+                                <label>L</label>
+                                <input type="text" id="regL" class="reg-input" value="00" readonly>
+                            </div>
+                        </div>
+                        <div class="register-pair">
+                            <div class="register">
+                                <label>BC</label>
+                                <input type="text" id="regBC" class="reg-input" value="0000" readonly>
+                            </div>
+                            <div class="register">
+                                <label>DE</label>
+                                <input type="text" id="regDE" class="reg-input" value="0000" readonly>
+                            </div>
+                            <div class="register">
+                                <label>HL</label>
+                                <input type="text" id="regHL" class="reg-input" value="0000" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="register-group">
+                        <h3>Special Registers</h3>
+                        <div class="register-pair">
+                            <div class="register">
+                                <label>SP (Stack Pointer)</label>
+                                <input type="text" id="regSP" class="reg-input" value="0000" readonly>
+                            </div>
+                            <div class="register">
+                                <label>PC (Program Counter)</label>
+                                <input type="text" id="regPC" class="reg-input" value="0000" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="register-group">
+                        <h3>Flags</h3>
+                        <div class="flags">
+                            <div class="flag">
+                                <label>S (Sign)</label>
+                                <div id="flagS" class="flag-bit">0</div>
+                            </div>
+                            <div class="flag">
+                                <label>Z (Zero)</label>
+                                <div id="flagZ" class="flag-bit">0</div>
+                            </div>
+                            <div class="flag">
+                                <label>AC (Aux Carry)</label>
+                                <div id="flagAC" class="flag-bit">0</div>
+                            </div>
+                            <div class="flag">
+                                <label>P (Parity)</label>
+                                <div id="flagP" class="flag-bit">0</div>
+                            </div>
+                            <div class="flag">
+                                <label>CY (Carry)</label>
+                                <div id="flagCY" class="flag-bit">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory View -->
+            <div class="memory-section">
+                <h2>Memory</h2>
+                <div class="memory-controls">
+                    <label for="memoryStart">Start Address:</label>
+                    <input type="text" id="memoryStart" value="2000" placeholder="2000">
+                    <button id="refreshMemory" class="btn btn-small">Refresh</button>
+                </div>
+                <div id="memoryView" class="memory-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="simulator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
